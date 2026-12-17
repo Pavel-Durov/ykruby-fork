@@ -1909,6 +1909,7 @@ fiber_setcontext(rb_fiber_t *new_fiber, rb_fiber_t *old_fiber)
     if (!FIBER_TERMINATED_P(old_fiber)) {
         STACK_GROW_DIR_DETECTION;
         SET_MACHINE_STACK_END(&th->ec->machine.stack_end);
+        RB_YK_SAVE_SHADOW_STACK(th->ec);
         if (STACK_DIR_UPPER(0, 1)) {
             old_fiber->cont.machine.stack_size = th->ec->machine.stack_start - th->ec->machine.stack_end;
             old_fiber->cont.machine.stack = th->ec->machine.stack_end;
